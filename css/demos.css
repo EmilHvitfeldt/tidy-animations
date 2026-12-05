@@ -900,6 +900,85 @@ section:has(.rec-slide) { overflow: hidden; }
   align-items: flex-start;
 }
 
+/* ---- expanded recipe pipeline: the per-step "what is this step doing" window ---- */
+.rx-win {
+  position: absolute;
+  left: 600px;
+  top: 90px;
+  width: 500px;
+  box-sizing: border-box;
+  padding: 16px 22px 18px;
+  background: #fff;
+  border: 1px solid #cfd6e2;
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(30, 41, 59, 0.28);
+  opacity: 0;
+  z-index: 5;
+  will-change: transform, opacity;
+}
+.rx-title {
+  font-family: "Fira Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--tm-ink);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #e3e7ee;
+}
+.rx-body { position: relative; height: 230px; }
+.rx-note { margin-top: 10px; font-size: 14px; color: #6b7280; text-align: center; }
+
+/* a single mini column inside the window */
+.rx-col { position: absolute; left: 40px; top: 0; width: 120px; }
+.rx-col-head {
+  height: 38px; display: flex; align-items: flex-end; justify-content: center;
+  padding-bottom: 6px; box-sizing: border-box;
+  font-size: 15px; font-weight: 700; color: var(--tm-ink);
+  border-bottom: 2px solid var(--tm-ink);
+}
+.rx-cell {
+  height: 40px; display: flex; align-items: center; justify-content: center;
+  box-sizing: border-box; font-size: 18px; color: var(--tm-ink);
+  border-bottom: 1px solid #e3e7ee;
+}
+.rx-cell.rx-na { color: #c0392b; font-weight: 700; }
+.rx-cell.rx-filled { color: #166534; font-weight: 700; }
+
+/* the computed value that lands in the gap */
+.rx-calc { position: absolute; left: 220px; top: 20px; width: 230px; opacity: 0; }
+.rx-formula { font-size: 14px; color: #6b7280; margin-bottom: 8px; line-height: 1.3; }
+.rx-badge {
+  display: inline-block; padding: 8px 16px; border-radius: 10px;
+  background: rgba(22, 101, 52, 0.12); border: 2px solid #166534;
+  color: #166534; font-size: 22px; font-weight: 700;
+  will-change: transform;
+}
+
+/* chips (levels / stats / predictor names) inside the window */
+.rx-chip {
+  display: inline-block; margin: 0 6px 8px 0; padding: 4px 12px;
+  border: 1px solid #cfd6e2; border-radius: 999px;
+  font-size: 15px; color: var(--tm-ink); background: #f8fafc;
+  will-change: transform, opacity;
+}
+.rx-chip.rx-new { background: rgba(22, 101, 52, 0.12); border: 2px solid #166534; color: #166534; font-weight: 700; }
+.rx-chip.rx-stat { background: rgba(43, 108, 176, 0.1); border-color: #2b6cb0; color: #2b6cb0; font-weight: 600; }
+.rx-chip.rx-sm { display: block; margin: 0 0 5px; padding: 2px 10px; font-size: 13px; width: max-content; }
+
+/* StepDummy */
+.rx-arrow { position: absolute; left: 125px; top: 90px; font-size: 34px; color: #2b6cb0; }
+.rx-cell.rx-one { color: #2b6cb0; font-weight: 700; }
+.rx-cell.rx-ref { color: #b0b6c2; font-style: italic; }
+
+/* StepPca */
+.rx-chips8 { position: absolute; left: 10px; top: 4px; }
+.rx-plot { position: absolute; left: 230px; top: 4px; width: 220px; height: 220px; }
+.rx-axis { position: absolute; left: 10px; top: 109px; width: 200px; height: 3px; border-radius: 2px; transform-origin: 50% 50%; }
+.rx-ax1 { background: #2b6cb0; }
+.rx-ax2 { background: #b45309; }
+.rx-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #64748b; }
+.rx-lbl { position: absolute; font-size: 15px; font-weight: 700; }
+
 /* ---- orbital-codegen ---- */
 section:has(.oc-slide) { overflow: hidden; }
 
