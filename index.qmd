@@ -161,6 +161,28 @@ Transforming predictors before they reach the model.
 [Download reusable bundle](bundles/mlfeatures-pipeline-expanded.zip)
 </p>
 
+## mlfeatures pipeline (mobile)
+
+<iframe class="deck-embed" src="examples/mlfeatures-pipeline-mobile.html" title="mlfeatures pipeline (mobile) animation"></iframe>
+
+<p class="gif-link">
+[Open full deck](examples/mlfeatures-pipeline-mobile.html){target="_blank"}
+[Download GIF](gifs/mlfeatures-pipeline-mobile.gif){download=""}
+[Download MP4](mp4/mlfeatures-pipeline-mobile.mp4){download=""}
+[Download reusable bundle](bundles/mlfeatures-pipeline-mobile.zip)
+</p>
+
+## mlfeatures pipeline (expanded, mobile)
+
+<iframe class="deck-embed" src="examples/mlfeatures-pipeline-expanded-mobile.html" title="mlfeatures pipeline expanded (mobile) animation"></iframe>
+
+<p class="gif-link">
+[Open full deck](examples/mlfeatures-pipeline-expanded-mobile.html){target="_blank"}
+[Download GIF](gifs/mlfeatures-pipeline-expanded-mobile.gif){download=""}
+[Download MP4](mp4/mlfeatures-pipeline-expanded-mobile.mp4){download=""}
+[Download reusable bundle](bundles/mlfeatures-pipeline-expanded-mobile.zip)
+</p>
+
 ## Orbital codegen
 
 <iframe class="deck-embed" src="examples/orbital-codegen.html" title="Orbital codegen animation"></iframe>

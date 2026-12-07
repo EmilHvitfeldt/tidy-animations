@@ -1,0 +1,20 @@
+---
+title: "mlfeatures pipeline (mobile)"
+format:
+  revealjs:
+    include-after-body:
+      - ../js/mlfeatures-pipeline-mobile.html
+---
+
+## {.recm-slide}
+
+::: {.recm-stage-wrap}
+<div id="rec-stage"></div>
+:::
+
+[]{.fragment .rec-frag id="rec-impute"}
+[]{.fragment .rec-frag id="rec-unknown"}
+[]{.fragment .rec-frag id="rec-dummy"}
+[]{.fragment .rec-frag id="rec-normalize"}
+[]{.fragment .rec-frag id="rec-pca"}
+[]{.fragment .rec-frag id="rec-final"}

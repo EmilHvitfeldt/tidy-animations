@@ -979,6 +979,60 @@ section:has(.rec-slide) { overflow: hidden; }
 .rx-dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #64748b; }
 .rx-lbl { position: absolute; font-size: 15px; font-weight: 700; }
 
+/* ---- mlfeatures pipeline (mobile / phone-shaped) ----
+   Reuses the .rec-* / .rx-* styles; only the layout changes: code on top,
+   the (scaled-down) conveyor underneath. */
+section:has(.recm-slide) { overflow: hidden; }
+
+.recm-stage-wrap { position: relative; width: 405px; margin: 10px auto 0; }
+
+.recm-stage-wrap #rec-stage {
+  width: 405px;
+  height: 720px;
+  margin: 0;
+  background: #fff;
+}
+
+.recm-stage-wrap .rec-code { width: 381px; font-size: 12px; }
+
+/* clip window under the code; the zoom shrinks desktop-sized conveyor coords */
+.recm-view {
+  position: absolute;
+  left: 0;
+  top: 215px;
+  width: 405px;
+  height: 505px;
+  overflow: hidden;
+}
+.recm-zoom {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  transform: translateX(11px) scale(0.68);
+}
+
+/* explainer window: outer slot is animated by JS, inner card is scaled to fit */
+.recm-slot {
+  position: absolute;
+  left: 17px;
+  top: 225px;
+  width: 371px;
+  height: 262px;
+  z-index: 5;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+.recm-slot .rx-win {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: 500px;
+  opacity: 1;
+  transform: scale(0.74);
+  transform-origin: 0 0;
+}
+
 /* ---- orbital-codegen ---- */
 section:has(.oc-slide) { overflow: hidden; }
 

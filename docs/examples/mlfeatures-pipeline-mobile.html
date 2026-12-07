@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-3aa970819e70fbc78806154e5a1fcd28.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-99.9.9">
+
+  <title>tidymodels, animated – mlfeatures pipeline (mobile)</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-7ac2a6c4a9fa717ac90e4d7c72427ce3.css">
+  <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="quarto-title-block center">
+  <h1 class="title">mlfeatures pipeline (mobile)</h1>
+
+<div class="quarto-title-authors">
+</div>
+
+</section>
+<section id="section" class="slide level2 recm-slide">
+<h2></h2>
+<div class="recm-stage-wrap">
+<div id="rec-stage">
+
+</div>
+</div>
+<p><span id="rec-impute" class="fragment rec-frag"></span> <span id="rec-unknown" class="fragment rec-frag"></span> <span id="rec-dummy" class="fragment rec-frag"></span> <span id="rec-normalize" class="fragment rec-frag"></span> <span id="rec-pca" class="fragment rec-frag"></span> <span id="rec-final" class="fragment rec-frag"></span></p>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': false,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: true,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1280,
+
+        height: 720,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script>
+    /* ---- tidy-animations shared infrastructure ----
+     * Ported from the anime.js + RevealJS lessons. Kept deliberately small:
+     * coordinate conversion, slide lookup, and a fragment/slide gating helper
+     * that drives a single idempotent render(stage) per animation.
+     */
+    window.TM = window.TM || {};
+
+    /* Register listeners as soon as Reveal exists — do NOT wait for 'ready',
+     * because include-after-body scripts often load after Reveal initialises. */
+    TM.onReveal = function (cb) {
+      (function go() {
+        if (typeof Reveal === 'undefined' || !Reveal.on) { setTimeout(go, 50); return; }
+        cb();
+      })();
+    };
+
+    /* ---- activity tracking (so a recorder can wait for "idle" instead of guessing
+     * delays). Every animation goes through TM.anime; intentional pauses use
+     * TM.busyInc/busyDec so they count as busy too. TM.idle() is true only when
+     * nothing is animating and no pause is pending. */
+    TM._busy = 0;
+    TM.busyInc = function () { TM._busy++; };
+    TM.busyDec = function () { TM._busy = Math.max(0, TM._busy - 1); };
+    TM.idle = function () { return TM._busy === 0; };
+    TM.anime = function (params) {
+      TM.busyInc();
+      const inst = anime(params);
+      inst.finished.then(TM.busyDec, TM.busyDec);  // decrement when it settles (or errors)
+      return inst;
+    };
+    /* a tracked timed gap: stays "busy" for `ms`, then runs fn. Increment the next
+     * step before this decrements (do that inside fn) to avoid a momentary idle dip. */
+    TM.pause = function (ms, fn) {
+      TM.busyInc();
+      setTimeout(function () { if (fn) fn(); TM.busyDec(); }, ms);
+    };
+
+    /* screen pixels -> slide internal coordinate units */
+    TM.cssToSlide = function (px, section) {
+      const w = section.getBoundingClientRect().width;
+      return px * (Reveal.getConfig().width / w);
+    };
+
+    /* find the <section> carrying a marker class (querySelector won't match self) */
+    TM.sectionFor = function (markerClass) {
+      const el = document.querySelector('.' + markerClass);
+      return el ? el.closest('section') : null;
+    };
+
+    /* Gate an animation behind a slide + ordered fragment ids.
+     *   markerClass : class on the slide section
+     *   fragmentIds : array of fragment element ids, in advancing order
+     *   render(stage): called with the number of those fragments currently visible
+     * Fires on fragmentshown/hidden and on slidechanged (forward, back, and
+     * direct-link arrival all resolve to the same stage number). */
+    TM.gate = function ({ markerClass, fragmentIds, render }) {
+      function visibleStage() {
+        let n = 0;
+        for (const id of fragmentIds) {
+          const f = document.getElementById(id);
+          if (f && f.classList.contains('visible')) n++; else break;
+        }
+        return n;
+      }
+      function onThisSlide(slide) {
+        return slide && (slide.classList.contains(markerClass) ||
+                         slide.querySelector('.' + markerClass));
+      }
+      TM.onReveal(function () {
+        Reveal.on('fragmentshown',  () => { if (onThisSlide(Reveal.getCurrentSlide())) render(visibleStage()); });
+        Reveal.on('fragmenthidden', () => { if (onThisSlide(Reveal.getCurrentSlide())) render(visibleStage()); });
+        Reveal.on('slidechanged', ({ currentSlide }) => {
+          if (onThisSlide(currentSlide)) render(visibleStage());
+        });
+        // direct-link / reload arrival: render once Reveal can report the slide
+        (function boot() {
+          const cur = Reveal.getCurrentSlide && Reveal.getCurrentSlide();
+          if (!cur) { setTimeout(boot, 60); return; }
+          if (onThisSlide(cur)) render(visibleStage());
+        })();
+      });
+    };
+    </script>
+    <script>
+    /* ---- mlfeatures pipeline animation ----
+     * Python (mlfeatures) twin of recipe-pipeline.html: identical data and
+     * transformations, only the code panel differs. Reuses the .rec-* CSS.
+
+     * MOBILE variant: portrait 405x720 stage, recipe code on top and the conveyor
+     * (scaled down) underneath instead of side by side.
+     * Marker slide: .recm-slide   Stage container: #rec-stage
+     * render(stage) is idempotent (stage = number of visible gating fragments).
+     *
+     * Left: the recipe code, the active step highlighted. Right: a *vertical
+     * conveyor* of dataset snapshots. Each step produces a NEW full snapshot of the
+     * data, placed below the previous one and connected by a down-arrow for every
+     * row the step changed. Advancing scrolls the stack up so the newest snapshot
+     * sits at the bottom with the previous one still visible above it.
+     *
+     *   stage 0  recipe(species ~ .)            original data (row 2 here all NA)
+     *   stage 1  step_impute_mean(num)          numeric NAs -> column means
+     *   stage 2  step_unknown(nom)              sex NA -> "unknown"
+     *   stage 3  step_dummy(nom)                island/sex fan out into 0/1 dummies
+     *   stage 4  step_normalize(num)            numeric predictors -> mean 0, sd 1
+     *   stage 5  step_pca(num)                  numeric predictors collapse to PC1..PC5
+     */
+    (function () {
+      // ---- geometry ----
+      const TX = 0;                     // table left edge (x, in conveyor coords)
+      const ROWH = 34, HEADH = 44;      // data-row height / header height
+      const NROW = 4;                   // visible data rows per snapshot
+      const BLOCKH = HEADH + NROW * ROWH + ROWH;  // header + rows + ellipsis row
+      const GAP = 70;                   // vertical gap (arrow lane) between snapshots
+      const PITCH = BLOCKH + GAP;       // slot-to-slot vertical distance
+
+      // recipe code lines (active line = stage)
+      const fn  = (s) => `<span class="rec-fn">${s}</span>`;
+      const sel = (s) => `<span class="rec-sel">${s}</span>`;
+      const LINES = [
+        `(`,
+        `  ${fn('Recipe')}(target=<span class="rec-sel">"species"</span>)`,
+        `  .add(${fn('StepImputeMean')}(${sel('s.numeric_features()')}))`,
+        `  .add(${fn('StepUnknown')}(${sel('s.nominal_features()')}))`,
+        `  .add(${fn('StepDummy')}(${sel('s.nominal_features()')}))`,
+        `  .add(${fn('StepNormalize')}(${sel('s.numeric_features()')}))`,
+        `  .add(${fn('StepPca')}(${sel('s.numeric_features()')}, num_comp=2))`,
+        `)`,
+      ];
+
+      // ---- the 6 snapshots (cols + rows). null = NA. Values are pre-formatted. ----
+      // Columns of the original data (rows 3-6 of palmerpenguins::penguins).
+      const C_ORIG = [
+        { label: 'species', w: 70, out: true },
+        { label: 'island',  w: 86 },
+        { label: 'bill_len', w: 64 },
+        { label: 'bill_dep', w: 64 },
+        { label: 'flipper', w: 64 },
+        { label: 'mass',    w: 60 },
+        { label: 'sex',     w: 70 },
+      ];
+      // Columns after step_dummy (island & sex fanned into 0/1 dummies, in place).
+      const C_DUMMY = [
+        { label: 'species', w: 70, out: true },
+        { label: 'island_<br>Dream', w: 64 },
+        { label: 'island_<br>Torgersen', w: 64 },
+        { label: 'bill_len', w: 62 },
+        { label: 'bill_dep', w: 62 },
+        { label: 'flipper', w: 60 },
+        { label: 'mass', w: 58 },
+        { label: 'sex_<br>male', w: 60 },
+        { label: 'sex_<br>unknown', w: 64 },
+      ];
+      const C_PCA = [
+        { label: 'species', w: 70, out: true },
+        { label: 'PC1', w: 80 }, { label: 'PC2', w: 80 },
+      ];
+
+      // `sel` = indices of columns the step SELECTS, in the *previous* snapshot's
+      // layout. One down-arrow is drawn under each, pointing into this snapshot.
+      const SNAPS = [
+        // stage 0 — original
+        { cols: C_ORIG, rows: [
+          ['Adelie', 'Torgersen', '40.3', '18.0', '195', '3250', 'female'],
+          ['Adelie', 'Torgersen', null,   null,   null,  null,   null    ],
+          ['Adelie', 'Torgersen', '36.7', '19.3', '193', '3450', 'female'],
+          ['Adelie', 'Torgersen', '39.3', '20.6', '190', '3650', 'male'  ],
+        ], sel: [] },
+        // stage 1 — step_impute_mean(all_numeric_predictors): bill_len, bill_dep, flipper, mass
+        { cols: C_ORIG, rows: [
+          ['Adelie', 'Torgersen', '40.3', '18.0', '195',   '3250', 'female'],
+          ['Adelie', 'Torgersen', '38.8', '19.3', '192.7', '3450', null    ],
+          ['Adelie', 'Torgersen', '36.7', '19.3', '193',   '3450', 'female'],
+          ['Adelie', 'Torgersen', '39.3', '20.6', '190',   '3650', 'male'  ],
+        ], sel: [2, 3, 4, 5] },
+        // stage 2 — step_unknown(all_nominal_predictors): island, sex
+        { cols: C_ORIG, rows: [
+          ['Adelie', 'Torgersen', '40.3', '18.0', '195',   '3250', 'female' ],
+          ['Adelie', 'Torgersen', '38.8', '19.3', '192.7', '3450', 'unknown'],
+          ['Adelie', 'Torgersen', '36.7', '19.3', '193',   '3450', 'female' ],
+          ['Adelie', 'Torgersen', '39.3', '20.6', '190',   '3650', 'male'   ],
+        ], sel: [1, 6] },
+        // stage 3 — step_dummy(all_nominal_predictors): island, sex -> 0/1 dummies
+        { cols: C_DUMMY, rows: [
+          ['Adelie', '0', '1', '40.3', '18.0', '195',   '3250', '0', '0'],
+          ['Adelie', '0', '1', '38.8', '19.3', '192.7', '3450', '0', '1'],
+          ['Adelie', '0', '1', '36.7', '19.3', '193',   '3450', '0', '0'],
+          ['Adelie', '0', '1', '39.3', '20.6', '190',   '3650', '1', '0'],
+        ], sel: [1, 6] },
+        // stage 4 — step_normalize(all_numeric_predictors): EVERY numeric predictor is
+        // standardised — the 4 originals AND the 4 dummies (z-scores over the full
+        // training data, where the dummies do vary).
+        { cols: C_DUMMY, rows: [
+          ['Adelie', '-0.55', ' 1.18', ' 1.01', '-1.22', ' 1.13', '-1.22', '-0.58', '-0.55'],
+          ['Adelie', '-0.55', ' 1.18', ' 0.02', ' 0.00', ' 0.01', ' 0.00', '-0.58', ' 1.73'],
+          ['Adelie', '-0.55', ' 1.18', '-1.37', ' 0.00', ' 0.16', ' 0.00', '-0.58', '-0.55'],
+          ['Adelie', '-0.55', ' 1.18', ' 0.35', ' 1.22', '-1.30', ' 1.22', ' 1.73', '-0.55'],
+        ], sel: [1, 2, 3, 4, 5, 6, 7, 8] },
+        // stage 5 — step_pca(..., num_comp = 2): 8 numeric predictors collapse to PC1, PC2
+        { cols: C_PCA, rows: [
+          ['Adelie', '-1.42', ' 0.55'],
+          ['Adelie', ' 0.10', '-0.22'],
+          ['Adelie', ' 1.05', ' 0.88'],
+          ['Adelie', ' 0.27', '-1.21'],
+        ], sel: [1, 2, 3, 4, 5, 6, 7, 8] },
+      ];
+
+      let built = false;
+      let codeLines = [];
+      let scroll = null;            // the scrolling container holding all snapshots
+      let tableEls = [];            // tableEls[s] = array of that snapshot's elements
+      let arrowEls = [];            // arrowEls[g] = array of arrow glyphs for transition g
+
+      function colXs(cols) {
+        const xs = []; let x = TX;
+        for (const c of cols) { xs.push(x); x += c.w; }
+        return xs;          // left x of each column; total width = x - TX
+      }
+      function tableWidth(cols) { return cols.reduce((a, c) => a + c.w, 0); }
+
+      function place(el, x, y) { anime.set(el, { translateX: x, translateY: y }); }
+
+      function buildTable(snap, slotY) {
+        const cols = snap.cols, xs = colXs(cols), els = [];
+        cols.forEach((c, j) => {
+          // header
+          const h = document.createElement('div');
+          h.className = 'rec-head' + (c.out ? ' rec-outcome' : '');
+          h.style.width = c.w + 'px';
+          h.style.height = HEADH + 'px';
+          h.innerHTML = c.out ? `<div>${c.label}<span class="rec-badge">outcome</span></div>` : c.label;
+          place(h, xs[j], slotY);
+          scroll.appendChild(h); els.push(h);
+          // data cells
+          for (let r = 0; r < NROW; r++) {
+            const v = snap.rows[r][j];
+            const cell = document.createElement('div');
+            cell.className = 'rec-cell' + (v === null ? ' rec-na' : '');
+            cell.style.width = c.w + 'px';
+            cell.style.height = ROWH + 'px';
+            cell.textContent = v === null ? 'NA' : v;
+            place(cell, xs[j], slotY + HEADH + r * ROWH);
+            scroll.appendChild(cell); els.push(cell);
+          }
+          // ellipsis ("more rows")
+          const d = document.createElement('div');
+          d.className = 'rec-cell rec-dots';
+          d.style.width = c.w + 'px';
+          d.style.height = ROWH + 'px';
+          d.textContent = '⋮';
+          place(d, xs[j], slotY + HEADH + NROW * ROWH);
+          scroll.appendChild(d); els.push(d);
+        });
+        return els;
+      }
+
+      const SVGNS = 'http://www.w3.org/2000/svg';
+
+      // [srcCol, dstCol] pairs for transition g: which upper column flows into which
+      // lower column. Identity for most steps; step_dummy fans each nominal column
+      // into its TWO dummy columns.
+      function arrowPairs(g) {
+        if (g === 3) return [[1, 1], [1, 2], [6, 7], [6, 8]];  // island->Dream/Torg, sex->male/unknown
+        if (g === 5) {                                          // every predictor -> every PC
+          const pairs = [];
+          SNAPS[5].sel.forEach((s) => [1, 2].forEach((d) => pairs.push([s, d])));
+          return pairs;
+        }
+        return SNAPS[g].sel.map((i) => [i, i]);
+      }
+
+      function colCenter(cols, xs, idx) { return xs[idx] + cols[idx].w / 2; }
+
+      // arrows for transition `g`: SVG lines from each source column's bottom to its
+      // target column's top, in the gap above snapshot g. Returns the <g> wrapper.
+      function buildArrows(svg, g) {
+        const pairs = arrowPairs(g);
+        if (!pairs.length) return null;
+        const up = SNAPS[g - 1], lo = SNAPS[g];
+        const upXs = colXs(up.cols), loXs = colXs(lo.cols);
+        const y1 = (g - 1) * PITCH + BLOCKH + 4;   // just below the upper block
+        const y2 = g * PITCH - 4;                  // just above the lower block
+        const dense = pairs.length > 12;   // many-to-many (PCA): lighter, headless lines
+        const grp = document.createElementNS(SVGNS, 'g');
+        grp.style.opacity = 0;
+        pairs.forEach(([s, d]) => {
+          const line = document.createElementNS(SVGNS, 'line');
+          line.setAttribute('x1', colCenter(up.cols, upXs, s));
+          line.setAttribute('y1', y1);
+          line.setAttribute('x2', colCenter(lo.cols, loXs, d));
+          line.setAttribute('y2', y2);
+          line.setAttribute('class', dense ? 'rec-arrow-line rec-arrow-faint' : 'rec-arrow-line');
+          line.setAttribute('marker-end', 'url(#rec-ah)');
+          grp.appendChild(line);
+        });
+        svg.appendChild(grp);
+        return grp;
+      }
+
+      function build() {
+        const stage = document.getElementById('rec-stage');
+        if (!stage || built) return !!stage;
+        built = true;
+
+        // recipe code panel (left)
+        const code = document.createElement('div');
+        code.className = 'rec-code';
+        place(code, 12, 18);
+        LINES.forEach((html) => {
+          const ln = document.createElement('div');
+          ln.className = 'rec-line';
+          ln.innerHTML = html;
+          code.appendChild(ln);
+          codeLines.push(ln);
+        });
+        stage.appendChild(code);
+
+        // scrolling conveyor of snapshots (below the code). The conveyor keeps its
+        // desktop-sized coordinate space; .recm-zoom scales it down to fit the phone
+        // width, and .recm-view clips it to the area under the code.
+        const view = document.createElement('div');
+        view.className = 'recm-view';
+        const zoom = document.createElement('div');
+        zoom.className = 'recm-zoom';
+        scroll = document.createElement('div');
+        scroll.className = 'rec-scroll';
+        zoom.appendChild(scroll);
+        view.appendChild(zoom);
+        stage.appendChild(view);
+
+        // one SVG overlay holds every transition's arrows (in conveyor coordinates)
+        const svg = document.createElementNS(SVGNS, 'svg');
+        svg.setAttribute('class', 'rec-arrows');
+        svg.setAttribute('width', 1220);
+        svg.setAttribute('height', SNAPS.length * PITCH);
+        const defs = document.createElementNS(SVGNS, 'defs');
+        const marker = document.createElementNS(SVGNS, 'marker');
+        marker.setAttribute('id', 'rec-ah');
+        marker.setAttribute('markerWidth', 7); marker.setAttribute('markerHeight', 7);
+        marker.setAttribute('refX', 5.5); marker.setAttribute('refY', 3);
+        marker.setAttribute('orient', 'auto');
+        const mpath = document.createElementNS(SVGNS, 'path');
+        mpath.setAttribute('d', 'M0,0 L6,3 L0,6 Z');
+        mpath.setAttribute('fill', '#2b6cb0');
+        marker.appendChild(mpath); defs.appendChild(marker); svg.appendChild(defs);
+        scroll.appendChild(svg);
+
+        SNAPS.forEach((snap, s) => {
+          const els = buildTable(snap, s * PITCH);
+          els.forEach((e) => { if (s > 0) e.style.opacity = 0; });
+          tableEls.push(els);
+          arrowEls.push(s === 0 ? null : buildArrows(svg, s));
+        });
+
+        place(scroll, 0, offsetFor(0));
+        return true;
+      }
+
+      // scroll so the current (bottom) snapshot sits low, previous still visible.
+      // The final stage re-centres the finished snapshot like the original at stage 0.
+      // Portrait: the previous snapshot sits at the top of the view with the new one
+      // (and the arrows between them) below it.
+      function offsetFor(stage) {
+        const FINAL = SNAPS.length;          // the extra "all done" stage
+        if (stage >= FINAL) return 8 - (FINAL - 1) * PITCH;
+        return 8 - Math.max(stage - 1, 0) * PITCH;
+      }
+
+      function highlightCode(stage) {
+        // line 0 is "(" and the last line is ")": step `stage` lives on line stage+1,
+        // and the parentheses are never highlighted.
+        const last = codeLines.length - 1;
+        codeLines.forEach((ln, i) => {
+          const step = i >= 1 && i < last;
+          ln.classList.toggle('rec-active', step && i === stage + 1);
+          ln.classList.toggle('rec-done', step && i < stage + 1);
+        });
+      }
+
+      function render(stage) {
+        if (!build()) return;
+        highlightCode(stage);
+
+        const FINAL = SNAPS.length;       // final "all done" stage shows only the last snapshot
+        tableEls.forEach((els, s) => {
+          const vis = stage >= FINAL ? (s === FINAL - 1) : (s <= stage);
+          TM.anime({ targets: els, opacity: vis ? 1 : 0, duration: 400, easing: 'easeInOutQuad' });
+        });
+        arrowEls.forEach((grp, g) => {
+          if (!grp) return;
+          const vis = stage < FINAL && g <= stage;
+          TM.anime({ targets: grp, opacity: vis ? 1 : 0, duration: 400, easing: 'easeInOutQuad' });
+        });
+        TM.anime({ targets: scroll, translateY: offsetFor(stage), duration: 600, easing: 'easeInOutCubic' });
+      }
+
+      TM.gate({
+        markerClass: 'recm-slide',
+        fragmentIds: ['rec-impute', 'rec-unknown', 'rec-dummy', 'rec-normalize', 'rec-pca', 'rec-final'],
+        render,
+      });
+    })();
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>
