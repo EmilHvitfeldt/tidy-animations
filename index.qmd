@@ -152,6 +152,15 @@ Transforming predictors before they reach the model.
 [Download reusable bundle](bundles/mlfeatures-pipeline.zip)
 </p>
 
+## mlfeatures pipeline (expanded)
+
+<iframe class="deck-embed" src="examples/mlfeatures-pipeline-expanded.html" title="mlfeatures pipeline expanded animation"></iframe>
+
+<p class="gif-link">
+[Open full deck](examples/mlfeatures-pipeline-expanded.html){target="_blank"}
+[Download reusable bundle](bundles/mlfeatures-pipeline-expanded.zip)
+</p>
+
 ## Orbital codegen
 
 <iframe class="deck-embed" src="examples/orbital-codegen.html" title="Orbital codegen animation"></iframe>

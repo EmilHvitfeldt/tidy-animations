@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.35">
+<meta name="generator" content="quarto-99.9.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,10 +12,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -34,14 +37,15 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-46f66b053e56abd73bb6e954d61a315b.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-3aa970819e70fbc78806154e5a1fcd28.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-45431c2918bd31147ddb3fa7038bb99f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-261bca7ed27e50c5e513ac7e3369e0da.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -111,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="quarto-light">
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
 <!-- content -->
@@ -119,7 +123,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Concepts</h2>
    
   <ul>
@@ -136,6 +140,7 @@ ul.task-list li input[type="checkbox"] {
   <ul class="collapse">
   <li><a href="#recipe-pipeline" id="toc-recipe-pipeline" class="nav-link" data-scroll-target="#recipe-pipeline">Recipe pipeline</a></li>
   <li><a href="#mlfeatures-pipeline" id="toc-mlfeatures-pipeline" class="nav-link" data-scroll-target="#mlfeatures-pipeline">mlfeatures pipeline</a></li>
+  <li><a href="#mlfeatures-pipeline-expanded" id="toc-mlfeatures-pipeline-expanded" class="nav-link" data-scroll-target="#mlfeatures-pipeline-expanded">mlfeatures pipeline (expanded)</a></li>
   <li><a href="#orbital-codegen" id="toc-orbital-codegen" class="nav-link" data-scroll-target="#orbital-codegen">Orbital codegen</a></li>
   <li><a href="#orbital-flat-to-nested-case_when" id="toc-orbital-flat-to-nested-case_when" class="nav-link" data-scroll-target="#orbital-flat-to-nested-case_when">Orbital: flat to nested case_when</a></li>
   <li><a href="#orbital-separate-trees" id="toc-orbital-separate-trees" class="nav-link" data-scroll-target="#orbital-separate-trees">Orbital: separate trees</a></li>
@@ -171,7 +176,7 @@ ul.task-list li input[type="checkbox"] {
 </nav>
     </div>
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content">
+<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -202,7 +207,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/train-test-split.html" title="Initial train/test split animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/train-test-split.html" target="_blank">Open full deck</a> <a href="gifs/train-test-split.gif" download="">Download GIF<span class="size"> (215 KB)</span></a> <a href="mp4/train-test-split.mp4" download="">Download MP4<span class="size"> (95 KB)</span></a> <a href="bundles/train-test-split.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/train-test-split.html" target="_blank">Open full deck</a> <a href="gifs/train-test-split.gif" download="">Download GIF<span class="size"> (215 KB)</span></a> <a href="mp4/train-test-split.mp4" download="">Download MP4<span class="size"> (95 KB)</span></a> <a href="bundles/train-test-split.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 </section>
 <section id="trainvalidationtest-split" class="level2">
@@ -218,7 +223,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/sliding-window.html" title="Time-based (sliding-window) resampling animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/sliding-window.html" target="_blank">Open full deck</a> <a href="gifs/sliding-window.gif" download="">Download GIF<span class="size"> (224 KB)</span></a> <a href="mp4/sliding-window.mp4" download="">Download MP4<span class="size"> (109 KB)</span></a> <a href="bundles/sliding-window.zip">Download reusable bundle<span class="size"> (14 KB)</span></a>
+<a href="examples/sliding-window.html" target="_blank">Open full deck</a> <a href="gifs/sliding-window.gif" download="">Download GIF<span class="size"> (224 KB)</span></a> <a href="mp4/sliding-window.mp4" download="">Download MP4<span class="size"> (109 KB)</span></a> <a href="bundles/sliding-window.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
 </p>
 </section>
 <section id="time-based-trainvalidationtest-split" class="level2">
@@ -226,7 +231,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/time-val-split.html" title="Time-based train/validation/test split animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/time-val-split.html" target="_blank">Open full deck</a> <a href="gifs/time-val-split.gif" download="">Download GIF<span class="size"> (176 KB)</span></a> <a href="mp4/time-val-split.mp4" download="">Download MP4<span class="size"> (88 KB)</span></a> <a href="bundles/time-val-split.zip">Download reusable bundle<span class="size"> (14 KB)</span></a>
+<a href="examples/time-val-split.html" target="_blank">Open full deck</a> <a href="gifs/time-val-split.gif" download="">Download GIF<span class="size"> (176 KB)</span></a> <a href="mp4/time-val-split.mp4" download="">Download MP4<span class="size"> (88 KB)</span></a> <a href="bundles/time-val-split.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
 </p>
 </section>
 <section id="cross-validation" class="level2">
@@ -234,7 +239,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/cross-validation.html" title="Cross-validation animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/cross-validation.html" target="_blank">Open full deck</a> <a href="gifs/cross-validation.gif" download="">Download GIF<span class="size"> (820 KB)</span></a> <a href="mp4/cross-validation.mp4" download="">Download MP4<span class="size"> (259 KB)</span></a> <a href="bundles/cross-validation.zip">Download reusable bundle<span class="size"> (14 KB)</span></a>
+<a href="examples/cross-validation.html" target="_blank">Open full deck</a> <a href="gifs/cross-validation.gif" download="">Download GIF<span class="size"> (820 KB)</span></a> <a href="mp4/cross-validation.mp4" download="">Download MP4<span class="size"> (259 KB)</span></a> <a href="bundles/cross-validation.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
 </p>
 </section>
 <section id="bootstrap-resampling" class="level2">
@@ -242,7 +247,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/bootstrap.html" title="Bootstrap resampling animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/bootstrap.html" target="_blank">Open full deck</a> <a href="gifs/bootstrap.gif" download="">Download GIF<span class="size"> (1.2 MB)</span></a> <a href="mp4/bootstrap.mp4" download="">Download MP4<span class="size"> (527 KB)</span></a> <a href="bundles/bootstrap.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/bootstrap.html" target="_blank">Open full deck</a> <a href="gifs/bootstrap.gif" download="">Download GIF<span class="size"> (1.2 MB)</span></a> <a href="mp4/bootstrap.mp4" download="">Download MP4<span class="size"> (527 KB)</span></a> <a href="bundles/bootstrap.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 </section>
 </section>
@@ -254,7 +259,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/recipe-pipeline.html" title="Recipe pipeline animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/recipe-pipeline.html" target="_blank">Open full deck</a> <a href="gifs/recipe-pipeline.gif" download="">Download GIF<span class="size"> (836 KB)</span></a> <a href="mp4/recipe-pipeline.mp4" download="">Download MP4<span class="size"> (396 KB)</span></a> <a href="bundles/recipe-pipeline.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
+<a href="examples/recipe-pipeline.html" target="_blank">Open full deck</a> <a href="gifs/recipe-pipeline.gif" download="">Download GIF<span class="size"> (836 KB)</span></a> <a href="mp4/recipe-pipeline.mp4" download="">Download MP4<span class="size"> (396 KB)</span></a> <a href="bundles/recipe-pipeline.zip">Download reusable bundle<span class="size"> (17 KB)</span></a>
 </p>
 </section>
 <section id="mlfeatures-pipeline" class="level2">
@@ -262,7 +267,15 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/mlfeatures-pipeline.html" title="mlfeatures pipeline animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/mlfeatures-pipeline.html" target="_blank">Open full deck</a> <a href="gifs/mlfeatures-pipeline.gif" download="">Download GIF<span class="size"> (796 KB)</span></a> <a href="mp4/mlfeatures-pipeline.mp4" download="">Download MP4<span class="size"> (361 KB)</span></a> <a href="bundles/mlfeatures-pipeline.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
+<a href="examples/mlfeatures-pipeline.html" target="_blank">Open full deck</a> <a href="gifs/mlfeatures-pipeline.gif" download="">Download GIF<span class="size"> (796 KB)</span></a> <a href="mp4/mlfeatures-pipeline.mp4" download="">Download MP4<span class="size"> (361 KB)</span></a> <a href="bundles/mlfeatures-pipeline.zip">Download reusable bundle<span class="size"> (17 KB)</span></a>
+</p>
+</section>
+<section id="mlfeatures-pipeline-expanded" class="level2">
+<h2 class="anchored" data-anchor-id="mlfeatures-pipeline-expanded">mlfeatures pipeline (expanded)</h2>
+<iframe class="deck-embed" src="examples/mlfeatures-pipeline-expanded.html" title="mlfeatures pipeline expanded animation">
+</iframe>
+<p class="gif-link">
+<a href="examples/mlfeatures-pipeline-expanded.html" target="_blank">Open full deck</a> <a href="bundles/mlfeatures-pipeline-expanded.zip">Download reusable bundle<span class="size"> (21 KB)</span></a>
 </p>
 </section>
 <section id="orbital-codegen" class="level2">
@@ -270,7 +283,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/orbital-codegen.html" title="Orbital codegen animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/orbital-codegen.html" target="_blank">Open full deck</a> <a href="gifs/orbital-codegen.gif" download="">Download GIF<span class="size"> (923 KB)</span></a> <a href="mp4/orbital-codegen.mp4" download="">Download MP4<span class="size"> (571 KB)</span></a> <a href="bundles/orbital-codegen.zip">Download reusable bundle<span class="size"> (18 KB)</span></a>
+<a href="examples/orbital-codegen.html" target="_blank">Open full deck</a> <a href="gifs/orbital-codegen.gif" download="">Download GIF<span class="size"> (923 KB)</span></a> <a href="mp4/orbital-codegen.mp4" download="">Download MP4<span class="size"> (571 KB)</span></a> <a href="bundles/orbital-codegen.zip">Download reusable bundle<span class="size"> (19 KB)</span></a>
 </p>
 </section>
 <section id="orbital-flat-to-nested-case_when" class="level2">
@@ -286,7 +299,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/orbital-separate-trees.html" title="Orbital separate trees animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/orbital-separate-trees.html" target="_blank">Open full deck</a> <a href="gifs/orbital-separate-trees.gif" download="">Download GIF<span class="size"> (758 KB)</span></a> <a href="mp4/orbital-separate-trees.mp4" download="">Download MP4<span class="size"> (386 KB)</span></a> <a href="bundles/orbital-separate-trees.zip">Download reusable bundle<span class="size"> (21 KB)</span></a>
+<a href="examples/orbital-separate-trees.html" target="_blank">Open full deck</a> <a href="gifs/orbital-separate-trees.gif" download="">Download GIF<span class="size"> (758 KB)</span></a> <a href="mp4/orbital-separate-trees.mp4" download="">Download MP4<span class="size"> (386 KB)</span></a> <a href="bundles/orbital-separate-trees.zip">Download reusable bundle<span class="size"> (22 KB)</span></a>
 </p>
 </section>
 </section>
@@ -322,7 +335,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/adasyn.html" title="ADASYN animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/adasyn.html" target="_blank">Open full deck</a> <a href="gifs/adasyn.gif" download="">Download GIF<span class="size"> (465 KB)</span></a> <a href="mp4/adasyn.mp4" download="">Download MP4<span class="size"> (188 KB)</span></a> <a href="bundles/adasyn.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
+<a href="examples/adasyn.html" target="_blank">Open full deck</a> <a href="gifs/adasyn.gif" download="">Download GIF<span class="size"> (465 KB)</span></a> <a href="mp4/adasyn.mp4" download="">Download MP4<span class="size"> (188 KB)</span></a> <a href="bundles/adasyn.zip">Download reusable bundle<span class="size"> (17 KB)</span></a>
 </p>
 </section>
 <section id="tomek-links" class="level2">
@@ -330,7 +343,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/tomek.html" title="Tomek links animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/tomek.html" target="_blank">Open full deck</a> <a href="gifs/tomek.gif" download="">Download GIF<span class="size"> (301 KB)</span></a> <a href="mp4/tomek.mp4" download="">Download MP4<span class="size"> (137 KB)</span></a> <a href="bundles/tomek.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/tomek.html" target="_blank">Open full deck</a> <a href="gifs/tomek.gif" download="">Download GIF<span class="size"> (301 KB)</span></a> <a href="mp4/tomek.mp4" download="">Download MP4<span class="size"> (137 KB)</span></a> <a href="bundles/tomek.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 </section>
 <section id="edited-nearest-neighbours" class="level2">
@@ -338,7 +351,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/enn.html" title="Edited nearest neighbours animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/enn.html" target="_blank">Open full deck</a> <a href="gifs/enn.gif" download="">Download GIF<span class="size"> (266 KB)</span></a> <a href="mp4/enn.mp4" download="">Download MP4<span class="size"> (145 KB)</span></a> <a href="bundles/enn.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/enn.html" target="_blank">Open full deck</a> <a href="gifs/enn.gif" download="">Download GIF<span class="size"> (266 KB)</span></a> <a href="mp4/enn.mp4" download="">Download MP4<span class="size"> (145 KB)</span></a> <a href="bundles/enn.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 </section>
 <section id="nearmiss-1" class="level2">
@@ -346,7 +359,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/nearmiss.html" title="NearMiss-1 animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/nearmiss.html" target="_blank">Open full deck</a> <a href="gifs/nearmiss.gif" download="">Download GIF<span class="size"> (325 KB)</span></a> <a href="mp4/nearmiss.mp4" download="">Download MP4<span class="size"> (140 KB)</span></a> <a href="bundles/nearmiss.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/nearmiss.html" target="_blank">Open full deck</a> <a href="gifs/nearmiss.gif" download="">Download GIF<span class="size"> (325 KB)</span></a> <a href="mp4/nearmiss.mp4" download="">Download MP4<span class="size"> (140 KB)</span></a> <a href="bundles/nearmiss.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 </section>
 <section id="cluster-centroids" class="level2">
@@ -362,7 +375,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/rose.html" title="ROSE animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/rose.html" target="_blank">Open full deck</a> <a href="gifs/rose.gif" download="">Download GIF<span class="size"> (298 KB)</span></a> <a href="mp4/rose.mp4" download="">Download MP4<span class="size"> (131 KB)</span></a> <a href="bundles/rose.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/rose.html" target="_blank">Open full deck</a> <a href="gifs/rose.gif" download="">Download GIF<span class="size"> (298 KB)</span></a> <a href="mp4/rose.mp4" download="">Download MP4<span class="size"> (131 KB)</span></a> <a href="bundles/rose.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 </section>
 <section id="k-means-smote" class="level2">
@@ -386,7 +399,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/ncl.html" title="Neighbourhood cleaning rule animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/ncl.html" target="_blank">Open full deck</a> <a href="gifs/ncl.gif" download="">Download GIF<span class="size"> (200 KB)</span></a> <a href="mp4/ncl.mp4" download="">Download MP4<span class="size"> (117 KB)</span></a> <a href="bundles/ncl.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/ncl.html" target="_blank">Open full deck</a> <a href="gifs/ncl.gif" download="">Download GIF<span class="size"> (200 KB)</span></a> <a href="mp4/ncl.mp4" download="">Download MP4<span class="size"> (117 KB)</span></a> <a href="bundles/ncl.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 </section>
 <section id="instance-hardness" class="level2">
@@ -434,7 +447,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/filter-one.html" title="filter() a data frame animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/filter-one.html" target="_blank">Open full deck</a> <a href="gifs/filter-one.gif" download="">Download GIF<span class="size"> (132 KB)</span></a> <a href="mp4/filter-one.mp4" download="">Download MP4<span class="size"> (73 KB)</span></a> <a href="bundles/filter-one.zip">Download reusable bundle<span class="size"> (14 KB)</span></a>
+<a href="examples/filter-one.html" target="_blank">Open full deck</a> <a href="gifs/filter-one.gif" download="">Download GIF<span class="size"> (132 KB)</span></a> <a href="mp4/filter-one.mp4" download="">Download MP4<span class="size"> (73 KB)</span></a> <a href="bundles/filter-one.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
 </p>
 </section>
 <section id="filter-on-two-columns" class="level2">
@@ -442,7 +455,7 @@ ul.task-list li input[type="checkbox"] {
 <iframe class="deck-embed" src="examples/filter-two.html" title="filter() on two columns animation">
 </iframe>
 <p class="gif-link">
-<a href="examples/filter-two.html" target="_blank">Open full deck</a> <a href="gifs/filter-two.gif" download="">Download GIF<span class="size"> (203 KB)</span></a> <a href="mp4/filter-two.mp4" download="">Download MP4<span class="size"> (97 KB)</span></a> <a href="bundles/filter-two.zip">Download reusable bundle<span class="size"> (15 KB)</span></a>
+<a href="examples/filter-two.html" target="_blank">Open full deck</a> <a href="gifs/filter-two.gif" download="">Download GIF<span class="size"> (203 KB)</span></a> <a href="mp4/filter-two.mp4" download="">Download MP4<span class="size"> (97 KB)</span></a> <a href="bundles/filter-two.zip">Download reusable bundle<span class="size"> (16 KB)</span></a>
 </p>
 
 
@@ -849,6 +862,9 @@ ul.task-list li input[type="checkbox"] {
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
