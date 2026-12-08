@@ -183,6 +183,17 @@ Transforming predictors before they reach the model.
 [Download reusable bundle](bundles/mlfeatures-pipeline-expanded-mobile.zip)
 </p>
 
+## mlfeatures in a scikit-learn pipeline
+
+<iframe class="deck-embed" src="examples/mlfeatures-sklearn-pipeline.html" title="mlfeatures in a scikit-learn pipeline animation"></iframe>
+
+<p class="gif-link">
+[Open full deck](examples/mlfeatures-sklearn-pipeline.html){target="_blank"}
+[Download GIF](gifs/mlfeatures-sklearn-pipeline.gif){download=""}
+[Download MP4](mp4/mlfeatures-sklearn-pipeline.mp4){download=""}
+[Download reusable bundle](bundles/mlfeatures-sklearn-pipeline.zip)
+</p>
+
 ## Orbital codegen
 
 <iframe class="deck-embed" src="examples/orbital-codegen.html" title="Orbital codegen animation"></iframe>

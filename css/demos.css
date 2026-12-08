@@ -3175,3 +3175,223 @@ section:has(.ih-slide) { overflow: hidden; }
   border: 2px solid var(--tm-ink);
   box-sizing: border-box;
 }
+
+/* ---- mlfeatures in a scikit-learn pipeline ---- */
+section:has(.skp-slide) { overflow: hidden; }
+
+.skp-stage-wrap { position: relative; margin-top: 10px; }
+
+/* fixed-size coordinate box; JS builds children in this same space */
+#skp-stage {
+  position: relative;
+  width: 1220px;
+  height: 560px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+/* invisible markers: they only exist to advance Reveal fragments */
+.skp-frag {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0 !important;
+}
+
+/* reuse .rec-code / .rec-line for the code panel, just narrower */
+#skp-stage .rec-code { width: 420px; }
+
+/* the dashed boundary around everything the Pipeline owns */
+.skp-pipe {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed #b8c0cf;
+  border-radius: 20px;
+}
+.skp-pipe-label {
+  position: absolute;
+  top: -14px;
+  left: 22px;
+  padding: 0 10px;
+  background: #fff;
+  font-family: "Fira Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 16px;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+/* a pipeline step block: RecipeTransformer, model */
+.skp-block {
+  position: absolute;
+  box-sizing: border-box;
+  background: #fff;
+  border: 2px solid #cfd6e2;
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(30, 41, 59, 0.08);
+}
+.skp-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid #e3e7ee;
+  font-family: "Fira Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tm-ink);
+}
+
+/* untrained / trained badge */
+.skp-state {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+  background: #eef1f6;
+  border: 1px solid #d7dce5;
+}
+.skp-state.skp-on { color: #166534; background: rgba(22, 101, 52, 0.12); border-color: #166534; }
+
+/* the recipe's steps, stacked inside the RecipeTransformer block */
+.skp-steps { padding: 12px 16px 14px; }
+.skp-chip {
+  display: block;
+  margin-bottom: 8px;
+  padding: 6px 14px;
+  border: 2px solid #d7dce5;
+  border-radius: 10px;
+  font-family: "Fira Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 15px;
+  color: #9aa1ad;       /* dimmed until the step has run */
+  background: #f8fafc;
+}
+.skp-chip:last-child { margin-bottom: 0; }
+
+/* where the learned statistics are kept after fit() */
+.skp-shelf {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px dashed #cfd6e2;
+  border-radius: 12px;
+}
+.skp-shelf-label {
+  position: absolute;
+  top: -12px;
+  left: 16px;
+  padding: 0 8px;
+  background: #fff;
+  font-family: "Fira Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: #9aa1ad;
+}
+
+/* the model block body: a small caption under the head */
+.skp-model-body {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #9aa1ad;
+  text-align: center;
+}
+
+/* flow arrows between blocks */
+.skp-flow {
+  position: absolute;
+  height: 0;
+  border-top: 3px solid #b8c0cf;
+}
+.skp-flow::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -8px;
+  border-left: 12px solid #b8c0cf;
+  border-top: 6.5px solid transparent;
+  border-bottom: 6.5px solid transparent;
+}
+
+/* state changes on chips / badges are plain CSS transitions (JS only toggles classes) */
+.skp-chip, .skp-state { transition: color 0.3s, background-color 0.3s, border-color 0.3s; }
+.skp-chip.skp-done { color: #2b6cb0; border-color: #a9c7e8; background: #f4f8fd; }
+.skp-chip.skp-lit  { color: #1d4f85; border-color: #2b6cb0; background: rgba(43, 108, 176, 0.16); font-weight: 600; }
+
+/* what a step learned, kept on the shelf */
+.skp-card {
+  position: absolute;
+  box-sizing: border-box;
+  width: 60px;
+  height: 50px;
+  padding-top: 6px;
+  border: 2px solid #2b6cb0;
+  border-radius: 8px;
+  background: rgba(43, 108, 176, 0.08);
+  text-align: center;
+  opacity: 0;
+  z-index: 3;
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+.skp-card-k { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6b7280; }
+.skp-card-v { margin-top: 3px; font-size: 13px; font-weight: 700; color: #2b6cb0; white-space: nowrap; }
+/* a coefficient row on the model's coef_ shelf */
+.skp-card.skp-coef {
+  width: 128px;
+  height: 26px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.skp-coef .skp-card-v { margin-top: 0; }
+.skp-card.skp-read { background: rgba(43, 108, 176, 0.22); box-shadow: 0 0 0 4px rgba(43, 108, 176, 0.22); }
+
+/* caption under the shelf */
+.skp-note {
+  position: absolute;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+/* data tables that travel through the pipeline */
+.skp-tok {
+  position: absolute;
+  display: flex;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1px solid #cfd6e2;
+  border-radius: 8px;
+  box-shadow: 0 6px 16px rgba(30, 41, 59, 0.18);
+  overflow: hidden;
+  z-index: 4;
+  will-change: transform, opacity;
+}
+.skp-tcol { width: 48px; }
+.skp-th {
+  height: 24px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 3px;
+  border-bottom: 2px solid var(--tm-ink);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tm-ink);
+}
+.skp-tout .skp-th { color: #166534; border-bottom-color: #166534; }
+.skp-td {
+  height: 22px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #e3e7ee;
+  font-size: 12px;
+  color: var(--tm-ink);
+}
+.skp-td.skp-tna { color: #c0392b; font-weight: 700; }

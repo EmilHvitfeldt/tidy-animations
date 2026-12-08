@@ -1,0 +1,364 @@
+<script>
+/* ---- mlfeatures inside a scikit-learn Pipeline ----
+ * How a recipe drops into sklearn.pipeline.Pipeline via RecipeTransformer.
+ * Reuses the .rec-* code-panel styles and the penguins data of the other
+ * mlfeatures decks; the flow itself is horizontal (see .skp-* in demos.css).
+ *
+ * Marker slide: .skp-slide   Stage container: #skp-stage
+ * render(stage) is idempotent (stage = number of visible gating fragments).
+ *
+ *   stage 0  Pipeline([...]) defined: untrained recipe, empty fitted_ shelf, unfitted model
+ *   stage 1  pipe.fit: the training table enters; each step lights up and drops
+ *            what it learned onto the fitted_ shelf; recipe becomes "trained"
+ *   stage 2  the transformed table leaves the recipe: the target (species) goes
+ *            around it to the model, the PCs go in; model becomes "fitted"
+ *   stage 3  pipe.predict: the test table passes through the same recipe, the
+ *            shelf is read (not re-estimated), predictions come out of the model
+ *
+ * Only throwaway "ghost" elements are tweened. Persistent elements (chips, badges,
+ * shelf cards, predictions) change through instant, run-checked updates, so a
+ * stale run that gets interrupted can never leave them in the wrong state, and
+ * every TM.anime still settles (TM.idle() stays honest).
+ */
+(function () {
+  const fn = (s) => `<span class="rec-fn">${s}</span>`;
+  const LINES = [
+    `pipe = Pipeline([`,
+    `  ("recipe", ${fn('RecipeTransformer')}(recipe)),`,
+    `  ("model", ${fn('LogisticRegression')}()),`,
+    `])`,
+    `&nbsp;`,
+    `pipe.fit(X_train, y_train)`,
+    `pipe.predict(X_test)`,
+  ];
+  const STEPS = ['StepImputeMean', 'StepUnknown', 'StepDummy', 'StepNormalize', 'StepPca'];
+  // what each step keeps on the fitted_ shelf: [label, value]
+  const LEARNED = [['mean', '38.8'], ['level', 'unknown'], ['levels', '4 cols'],
+                   ['mean·sd', '38.8·1.5'], ['axes', 'PC1 PC2']];
+
+  // ---- tables that travel through the pipeline (penguins, as in the other decks) ----
+  const TRAIN_IN = [
+    { label: 'species', out: true, vals: ['Adelie', 'Adelie', 'Gentoo'] },
+    { label: 'bill_len', vals: ['40.3', 'NA', '46.1'] },
+    { label: 'sex', vals: ['female', 'NA', 'male'] },
+  ];
+  const TRAIN_OUT_Y  = [{ label: 'species', out: true, vals: ['Adelie', 'Adelie', 'Gentoo'] }];
+  const TRAIN_OUT_X  = [{ label: 'PC1', vals: ['-1.42', '0.10', '1.05'] },
+                        { label: 'PC2', vals: ['0.55', '-0.22', '0.88'] }];
+  const TEST_IN      = [{ label: 'bill_len', vals: ['39.1', '45.2', 'NA'] },
+                        { label: 'sex', vals: ['male', 'female', 'male'] }];
+  const TEST_OUT     = [{ label: 'PC1', vals: ['-0.80', '0.95', '0.12'] },
+                        { label: 'PC2', vals: ['0.30', '0.71', '-0.45'] }];
+  const PRED         = [{ label: 'pred', out: true, vals: ['Adelie', 'Gentoo', 'Adelie'] }];
+
+  // ---- geometry (stage coordinates) ----
+  // Each block keeps its learned state on a shelf INSIDE it: fitted_ in the recipe,
+  // coef_ in the model.
+  const PIPE   = { x: 480, y: 40,  w: 666, h: 490 };
+  const RECIPE = { x: 550, y: 76,  w: 370, h: 382 };
+  const SHELF  = { x: 566, y: 362, w: 338, h: 80 };      // fitted_ (inside the recipe block)
+  const MID_Y  = RECIPE.y + 166;              // the flow runs along the middle of the steps
+  const MODEL  = { x: 960, y: MID_Y - 72, w: 180, h: 220 };
+  const MSHELF = { x: MODEL.x + 16, y: MODEL.y + 100, w: 148, h: 106 };   // coef_ (inside the model block)
+  const PRED_X = MODEL.x + MODEL.w + 26;      // predictions leave the pipeline to the right
+  const COLW = 48, TOKH = 24 + 3 * 22 + 2;    // token column width / height
+  const TOK_Y = MID_Y - TOKH / 2;
+  const OUT_X = RECIPE.x + RECIPE.w + 4;      // where transformed tables emerge
+  const CARD = { w: 60, h: 50, gap: 5, y: SHELF.y + 15 };
+  const cardX = (i) => SHELF.x + 9 + i * (CARD.w + CARD.gap);
+  const COEF = { w: 128, h: 26, gap: 4 };
+  const coefX = MSHELF.x + 10;
+  const coefY = (i) => MSHELF.y + 12 + i * (COEF.h + COEF.gap);
+  const COEFS = [['PC1', '1.84'], ['PC2', '-0.62'], ['intercept', '0.15']];
+  const DETOUR = (MODEL.y + MODEL.h + 8) - TOK_Y;   // how far the target drops to pass under the model
+
+  let built = false;
+  let codeLines = [], chips = [], cards = [], coefCards = [];
+  let recipeState, modelState, note, outBox, stageEl;
+  let tokens = [];                // live ghosts, cleared on every render
+  let runId = 0, prevStage = null;
+
+  const wait  = (ms) => new Promise((r) => TM.pause(ms, r));
+  const tween = (p) => TM.anime(p).finished;
+
+  function box(cls, r, html) {
+    const el = document.createElement('div');
+    el.className = cls;
+    el.style.left = r.x + 'px'; el.style.top = r.y + 'px';
+    el.style.width = r.w + 'px'; el.style.height = r.h + 'px';
+    if (html) el.innerHTML = html;
+    return el;
+  }
+  function flow(x1, x2, y) {
+    const el = document.createElement('div');
+    el.className = 'skp-flow';
+    el.style.left = x1 + 'px'; el.style.width = (x2 - x1) + 'px'; el.style.top = y + 'px';
+    return el;
+  }
+
+  // a data table as an element (not yet placed)
+  function tokEl(cols) {
+    const t = document.createElement('div');
+    t.className = 'skp-tok';
+    t.innerHTML = cols.map((c) =>
+      `<div class="skp-tcol${c.out ? ' skp-tout' : ''}"><div class="skp-th">${c.label}</div>` +
+      c.vals.map((v) => `<div class="skp-td${v === 'NA' ? ' skp-tna' : ''}">${v}</div>`).join('') + `</div>`
+    ).join('');
+    return t;
+  }
+  // a throwaway table ghost at (x, y), tracked so the next render can clear it
+  function ghostTok(cols, x, y) {
+    const t = tokEl(cols);
+    t.style.left = x + 'px'; t.style.top = y + 'px';
+    stageEl.appendChild(t); tokens.push(t);
+    return t;
+  }
+  function clearTokens() { tokens.forEach((t) => t.remove()); tokens = []; }
+
+  function build() {
+    stageEl = document.getElementById('skp-stage');
+    if (!stageEl || built) return !!stageEl;
+    built = true;
+
+    // code panel (left)
+    const code = document.createElement('div');
+    code.className = 'rec-code';
+    code.style.top = '175px';
+    LINES.forEach((html) => {
+      const ln = document.createElement('div');
+      ln.className = 'rec-line';
+      ln.innerHTML = html;
+      code.appendChild(ln);
+      codeLines.push(ln);
+    });
+    stageEl.appendChild(code);
+
+    // the Pipeline boundary, with the flow lines crossing it
+    stageEl.appendChild(box('skp-pipe', PIPE, `<div class="skp-pipe-label">pipe: Pipeline</div>`));
+    stageEl.appendChild(flow(470, RECIPE.x, MID_Y));
+    stageEl.appendChild(flow(RECIPE.x + RECIPE.w, MODEL.x, MID_Y));
+    stageEl.appendChild(flow(MODEL.x + MODEL.w, PRED_X, MID_Y));
+
+    // RecipeTransformer block with its steps
+    const recipeBlock = box('skp-block', RECIPE, `
+      <div class="skp-block-head">RecipeTransformer<span class="skp-state" id="skp-recipe-state">untrained</span></div>
+      <div class="skp-steps">${STEPS.map((s) => `<span class="skp-chip">${s}</span>`).join('')}</div>`);
+    stageEl.appendChild(recipeBlock);
+    chips = [...recipeBlock.querySelectorAll('.skp-chip')];
+    recipeState = recipeBlock.querySelector('#skp-recipe-state');
+
+    // the shelf where fitted_ keeps what the steps learned, plus a caption under it
+    stageEl.appendChild(box('skp-shelf', SHELF, `<div class="skp-shelf-label">fitted_</div>`));
+    LEARNED.forEach(([k, v], i) => {
+      const c = document.createElement('div');
+      c.className = 'skp-card';
+      c.style.left = cardX(i) + 'px'; c.style.top = CARD.y + 'px';
+      c.innerHTML = `<div class="skp-card-k">${k}</div><div class="skp-card-v">${v}</div>`;
+      stageEl.appendChild(c); cards.push(c);
+    });
+    note = box('skp-note', { x: RECIPE.x, y: RECIPE.y + RECIPE.h + 6, w: RECIPE.w, h: 20 }, '');
+    stageEl.appendChild(note);
+
+    // the model block, with its own coef_ shelf
+    const modelBlock = box('skp-block', MODEL, `
+      <div class="skp-block-head">LogisticRegression</div>
+      <div class="skp-model-body"><span class="skp-state" id="skp-model-state">unfitted</span></div>`);
+    stageEl.appendChild(modelBlock);
+    modelState = modelBlock.querySelector('#skp-model-state');
+    stageEl.appendChild(box('skp-shelf', MSHELF, `<div class="skp-shelf-label">coef_</div>`));
+    COEFS.forEach(([k, v], i) => {
+      const c = document.createElement('div');
+      c.className = 'skp-card skp-coef';
+      c.style.left = coefX + 'px'; c.style.top = coefY(i) + 'px';
+      c.innerHTML = `<span class="skp-card-k">${k}</span><span class="skp-card-v">${v}</span>`;
+      stageEl.appendChild(c); coefCards.push(c);
+    });
+
+    // predictions, at the end of the output arrow (hidden until stage 3)
+    outBox = tokEl(PRED);
+    outBox.classList.add('skp-pred');
+    outBox.style.left = PRED_X + 'px'; outBox.style.top = TOK_Y + 'px'; outBox.style.opacity = 0;
+    stageEl.appendChild(outBox);
+    return true;
+  }
+
+  // ---- instant state setters (persistent elements) ----
+  const setChip = (i, st) => {                 // st: '' | 'lit' | 'done'
+    chips[i].classList.toggle('skp-lit', st === 'lit');
+    chips[i].classList.toggle('skp-done', st === 'done');
+  };
+  function setRecipe(trained) {
+    recipeState.textContent = trained ? 'trained' : 'untrained';
+    recipeState.classList.toggle('skp-on', trained);
+  }
+  function setModel(fitted) {
+    modelState.textContent = fitted ? 'fitted' : 'unfitted';
+    modelState.classList.toggle('skp-on', fitted);
+  }
+  function setNote(stage) {
+    note.textContent = stage >= 3 ? 'reused on X_test, nothing re-estimated'
+                     : stage >= 1 ? 'estimated from X_train only' : '';
+    note.style.opacity = stage >= 1 ? 1 : 0;
+  }
+  function highlightCode(stage) {
+    codeLines.forEach((ln, i) => {
+      const defn = i === 1 || i === 2;
+      ln.classList.toggle('rec-active', (stage === 0 && defn) || (stage >= 1 && stage <= 2 && i === 5) || (stage === 3 && i === 6));
+      ln.classList.toggle('rec-done', (stage >= 1 && defn) || (stage === 3 && i === 5));
+    });
+  }
+
+  // the settled picture for a stage; everything else is a transition INTO this
+  function applyEnd(stage) {
+    clearTokens();
+    highlightCode(stage);
+    chips.forEach((_, i) => setChip(i, stage >= 1 ? 'done' : ''));
+    cards.forEach((c) => { c.style.opacity = stage >= 1 ? 1 : 0; c.classList.remove('skp-read'); });
+    coefCards.forEach((c) => { c.style.opacity = stage >= 2 ? 1 : 0; c.classList.remove('skp-read'); });
+    setRecipe(stage >= 1);
+    setModel(stage >= 2);
+    setNote(stage);
+    outBox.style.opacity = stage >= 3 ? 1 : 0;
+  }
+
+  // ---- transitions ----
+  // a copy of a persistent element, flown/faded in from `from` (dx, dy offsets)
+  function ghostOf(el) {
+    const g = el.cloneNode(true);
+    stageEl.appendChild(g); tokens.push(g);
+    return g;
+  }
+  // centre of chip i in stage coordinates
+  function chipCenter(i) {
+    const block = chips[i].offsetParent, c = chips[i];
+    return [block.offsetLeft + c.offsetLeft + c.offsetWidth / 2, block.offsetTop + c.offsetTop + c.offsetHeight / 2];
+  }
+  // the card for step i flies from its chip down onto the shelf, then becomes real
+  async function flyCard(i, alive) {
+    const [cx, cy] = chipCenter(i);
+    const dx = cx - (cardX(i) + CARD.w / 2), dy = cy - (CARD.y + CARD.h / 2);
+    const g = ghostOf(cards[i]);
+    await tween({ targets: g, translateX: [dx, 0], translateY: [dy, 0], scale: [0.4, 1], opacity: [0, 1],
+                  duration: 550, easing: 'easeOutCubic' });
+    if (alive()) cards[i].style.opacity = 1;
+    g.remove();
+  }
+  // coefficient row i appears where the features entered the model, then settles on coef_
+  async function flyCoef(i, alive) {
+    const mx = MODEL.x + MODEL.w / 2;
+    const dx = mx - (coefX + COEF.w / 2), dy = MID_Y - (coefY(i) + COEF.h / 2);
+    const g = ghostOf(coefCards[i]);
+    await tween({ targets: g, translateX: [dx, 0], translateY: [dy, 0], scale: [0.4, 1], opacity: [0, 1],
+                  duration: 500, easing: 'easeOutCubic' });
+    if (alive()) coefCards[i].style.opacity = 1;
+    g.remove();
+  }
+  // a table slides in from the left and is swallowed by the recipe
+  async function feedRecipe(cols, alive) {
+    const w = cols.length * COLW + 2, x = RECIPE.x - w;
+    const t = ghostTok(cols, x, TOK_Y);
+    anime.set(t, { opacity: 0 });
+    await tween({ targets: t, opacity: [0, 1], translateX: [-14, 0], duration: 350, easing: 'easeOutQuad' });
+    if (!alive()) return false;
+    await wait(500); if (!alive()) return false;
+    await tween({ targets: t, translateX: RECIPE.x + 70 - (x + w / 2), scale: 0.4, opacity: 0,
+                  duration: 700, easing: 'easeInOutCubic' });
+    t.remove();
+    return alive();
+  }
+
+  async function play1(alive) {
+    if (!(await feedRecipe(TRAIN_IN, alive))) return;
+    const flights = [];
+    for (let i = 0; i < STEPS.length; i++) {          // each step runs and keeps its estimate
+      setChip(i, 'lit');
+      flights.push(flyCard(i, alive));
+      await wait(280); if (!alive()) return;
+      setChip(i, 'done');
+    }
+    await Promise.all(flights); if (!alive()) return;
+    setRecipe(true); setNote(1);
+  }
+
+  async function play2(alive) {
+    // the transformed table emerges; species (the target) goes around the recipe
+    const tY = ghostTok(TRAIN_OUT_Y, OUT_X, TOK_Y);
+    const tX = ghostTok(TRAIN_OUT_X, OUT_X + COLW, TOK_Y);
+    anime.set([tY, tX], { opacity: 0 });
+    await tween({ targets: [tY, tX], opacity: [0, 1], translateX: [-60, 0], duration: 500, easing: 'easeOutCubic' });
+    if (!alive()) return;
+    await wait(400); if (!alive()) return;
+    const modelCx = MODEL.x + MODEL.w / 2;
+    // features go straight into the model
+    const intoModel = tween({ targets: tX, translateX: modelCx - (OUT_X + COLW + COLW), scale: 0.4, opacity: 0,
+                              duration: 700, easing: 'easeInOutCubic' });
+    // the target takes the long way round: down, across, up into the model.
+    // One keyframed tween: separate tweens would each rewrite the whole transform.
+    const across = modelCx - (OUT_X + COLW / 2);
+    await tween({
+      targets: tY, easing: 'easeInOutCubic',
+      translateY: [{ value: DETOUR, duration: 400 }, { value: DETOUR, duration: 500 }, { value: DETOUR - 80, duration: 400 }],
+      translateX: [{ value: 0, duration: 400 }, { value: across, duration: 500 }, { value: across, duration: 400 }],
+      scale:      [{ value: 1, duration: 900 }, { value: 0.4, duration: 400 }],
+      opacity:    [{ value: 1, duration: 900 }, { value: 0, duration: 400 }],
+    });
+    await intoModel; if (!alive()) return;
+    // the model fits: what it learned lands on its own coef_ shelf
+    setModel(true);
+    const flights = [];
+    for (let i = 0; i < COEFS.length; i++) {
+      flights.push(flyCoef(i, alive));
+      await wait(160); if (!alive()) return;
+    }
+    await Promise.all(flights);
+    await wait(300);
+  }
+
+  async function play3(alive) {
+    if (!(await feedRecipe(TEST_IN, alive))) return;
+    setNote(3);
+    for (let i = 0; i < STEPS.length; i++) {          // each step reads its stored estimate
+      setChip(i, 'lit'); cards[i].classList.add('skp-read');
+      await wait(300); if (!alive()) return;
+      setChip(i, 'done'); cards[i].classList.remove('skp-read');
+    }
+    const t = ghostTok(TEST_OUT, OUT_X, TOK_Y);
+    anime.set(t, { opacity: 0 });
+    await tween({ targets: t, opacity: [0, 1], translateX: [-60, 0], duration: 500, easing: 'easeOutCubic' });
+    if (!alive()) return;
+    await wait(300); if (!alive()) return;
+    await tween({ targets: t, translateX: MODEL.x + MODEL.w / 2 - (OUT_X + COLW), scale: 0.4, opacity: 0,
+                  duration: 700, easing: 'easeInOutCubic' });
+    t.remove(); if (!alive()) return;
+    // the model reads its stored coefficients (nothing is re-fitted)
+    coefCards.forEach((c) => c.classList.add('skp-read'));
+    await wait(600);
+    coefCards.forEach((c) => c.classList.remove('skp-read'));
+    if (!alive()) return;
+    // predictions flow out of the model along the output arrow
+    const g = ghostOf(outBox);
+    await tween({ targets: g, opacity: [0, 1], translateX: [-40, 0], duration: 600, easing: 'easeOutCubic' });
+    if (alive()) { outBox.style.opacity = 1; setNote(3); }
+    g.remove();
+    await wait(400);
+  }
+
+  function render(stage) {
+    if (!build()) return;
+    if (stage === prevStage) return;
+    const id = ++runId, alive = () => id === runId;
+    const forward = prevStage !== null && stage === prevStage + 1;
+    prevStage = stage;
+    if (!forward || stage === 0) { applyEnd(stage); return; }   // back-nav / direct arrival
+    applyEnd(stage - 1);                                         // start from the previous picture
+    highlightCode(stage);
+    (stage === 1 ? play1 : stage === 2 ? play2 : play3)(alive).then(() => { if (alive()) applyEnd(stage); });
+  }
+
+  TM.gate({
+    markerClass: 'skp-slide',
+    fragmentIds: ['skp-fit', 'skp-model', 'skp-predict'],
+    render,
+  });
+})();
+</script>

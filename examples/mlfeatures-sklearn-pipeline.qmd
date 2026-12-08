@@ -1,0 +1,17 @@
+---
+title: "mlfeatures in a scikit-learn pipeline"
+format:
+  revealjs:
+    include-after-body:
+      - ../js/mlfeatures-sklearn-pipeline.html
+---
+
+## {.skp-slide}
+
+::: {.skp-stage-wrap}
+<div id="skp-stage"></div>
+:::
+
+[]{.fragment .skp-frag id="skp-fit"}
+[]{.fragment .skp-frag id="skp-model"}
+[]{.fragment .skp-frag id="skp-predict"}
